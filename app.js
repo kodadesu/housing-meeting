@@ -42,4 +42,94 @@ const lm=document.createElement("label");lm.textContent="自分のメモ・次�
 function save(){saved[id]={answer:a.value,decision:d.value,memo:m.value};localStorage.setItem(key,JSON.stringify(saved));updateProgress()}[a,d,m].forEach(el=>el.addEventListener("input",save));d.addEventListener("change",save);
 })});
 function updateProgress(){const done=Object.values(saved).filter(v=>v.decision==="確認済み").length;document.getElementById("progress").textContent=`${done} / ${total} 件確認済み`;document.getElementById("bar").style.width=`${done/total*100}%`}updateProgress();
-document.getElementById("export").addEventListener("click",()=>{const lines=["================================","住宅購入 面談記録","プレシス立川パークフロント",`出力日：${new Date().toLocaleString("ja-JP")}`,"================================",""];data.forEach(([section,questions],si)=>{lines.push(`【${String(si+1).padStart(2,"0")}｜${section}】`,"");questions.forEach(([q,intent,ideal],qi)=>{const v=saved[`${si}-${qi}`]||{};lines.push("■ 質問",q,"","■ 質問の意図",intent,"","■ 望ましい回答・注意点",ideal,"","■ 実際にもらった回答",v.answer||"（未入力）","","■ 確認状況",v.decision||"未確認","","■ 自分のメモ・次のアクション",v.memo||"（未入力）","","--------------------------------","")})});const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="住宅購入_面談記録.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+
+document.getElementById("export").addEventListener("click", async () => {
+  const lines = [
+    "================================",
+    "住宅購入 面談記録",
+    "プレシス立川パークフロント",
+    `出力日：${new Date().toLocaleString("ja-JP")}`,
+    "================================",
+    ""
+  ];
+
+  data.forEach(([section, questions], si) => {
+    lines.push(
+      `【${String(si + 1).padStart(2, "0")}｜${section}】`,
+      ""
+    );
+
+    questions.forEach(([q, intent, ideal], qi) => {
+      const v = saved[`${si}-${qi}`] || {};
+
+      lines.push(
+        "■ 質問",
+        q,
+        "",
+        "■ 質問の意図",
+        intent,
+        "",
+        "■ 望ましい回答・注意点",
+        ideal,
+        "",
+        "■ 実際にもらった回答",
+        v.answer || "（未入力）",
+        "",
+        "■ 確認状況",
+        v.decision || "未確認",
+        "",
+        "■ 自分のメモ・次のアクション",
+        v.memo || "（未入力）",
+        "",
+        "--------------------------------",
+        ""
+      );
+    });
+  });
+
+  const blob = new Blob(
+    ["\uFEFF" + lines.join("\n")],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const file = new File(
+    [blob],
+    "住宅購入_面談記録.txt",
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  // iPhoneなど、ファイル共有に対応している場合
+  if (
+    navigator.share &&
+    navigator.canShare &&
+    navigator.canShare({ files: [file] })
+  ) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: "住宅購入 面談記録"
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("共有に失敗しました。もう一度お試しください。");
+      }
+    }
+    return;
+  }
+
+  // 共有に対応していない場合の代替処理
+  const url = URL.createObjectURL(blob);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } else {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "住宅購入_面談記録.txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+});
+
