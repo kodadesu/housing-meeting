@@ -23,7 +23,94 @@
     <div><b id="progress">0 / 0 件確認済み</b><div class="track"><div id="bar"></div></div></div>
     <button id="export">回答をテキスト保存</button>
   </div>
+  <section class="reference-card overview-card" aria-labelledby="overview-title">
+    <h2 id="overview-title" class="section-title">面談で確認することの全体像</h2>
+    <div class="overview-table-wrap">
+      <table class="overview-table">
+        <thead>
+          <tr><th>順番</th><th>確認すること</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>値引きと3月引き渡し条件</td><td>購入条件の確定</td></tr>
+          <tr><td>2</td><td>手付金・キャンセル・ローン特約</td><td>契約リスクの把握</td></tr>
+          <tr><td>3</td><td>諸費用・支払いスケジュール</td><td>資金計画の確定</td></tr>
+          <tr><td>4</td><td>管理費・修繕積立金</td><td>将来負担の把握</td></tr>
+          <tr><td>5</td><td>建物・部屋・保証</td><td>物件そのものの確認</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="materials-title">事前にもらう・確認する資料</h3>
+    <ul class="materials-list">
+      <li>値引き後の価格・値引き条件が分かる書面</li>
+      <li>購入時の諸費用明細・資金計画書</li>
+      <li>売買契約書の案文</li>
+      <li>重要事項説明書の案文</li>
+      <li>手付金・支払いスケジュール</li>
+      <li>管理費・修繕積立金の一覧</li>
+      <li>長期修繕計画</li>
+      <li>管理規約・使用細則</li>
+      <li>アフターサービス基準・保証関係資料</li>
+    </ul>
+  </section>
+
   <div id="sections"></div>
+
+  <section class="reference-card notes-card" aria-labelledby="cost-title">
+    <h2 id="cost-title" class="section-title">払うべきお金の種類</h2>
+    <h3>1. 契約時に支払うお金</h3>
+    <ul>
+      <li><strong>手付金：</strong>売買契約時に売主へ支払うお金。手付金は物件価格の一部。</li>
+      <li><strong>印紙税：</strong>売買契約書にかかる税金。電子契約なら不要な場合あり。</li>
+    </ul>
+
+    <h3>2. 引き渡し時に支払うお金</h3>
+    <ul>
+      <li><strong>登記費用：</strong>所有権保存登記・抵当権設定登記など。ローンに組み込める場合もある。</li>
+      <li><strong>住宅ローン事務手数料：</strong>銀行に支払う融資手数料。</li>
+      <li><strong>ローン保証料：</strong>金融機関によって必要。</li>
+      <li><strong>火災保険料：</strong>火災などによる損害に備える保険料。</li>
+      <li><strong>地震保険料：</strong>任意で加入する保険料。</li>
+      <li><strong>修繕積立基金：</strong>新築マンション購入時に一括で支払うことがあるお金。</li>
+      <li><strong>管理準備金：</strong>新築マンション購入時に一括で支払うことがあるお金。</li>
+      <li><strong>固定資産税等の精算金：</strong>引き渡し日を基準に売主と精算するお金。</li>
+    </ul>
+
+    <h3>3. 購入後に毎月・毎年払うお金</h3>
+    <ul>
+      <li><strong>住宅ローン：</strong>毎月の借入金返済。</li>
+      <li><strong>管理費：</strong>共用部分の管理にかかる費用。</li>
+      <li><strong>修繕積立金：</strong>将来の大規模修繕などに備える費用。</li>
+      <li><strong>固定資産税：</strong>毎年かかる税金。</li>
+    </ul>
+  </section>
+
+  <section class="reference-card notes-card" aria-labelledby="loan-title">
+    <h2 id="loan-title" class="section-title">住宅ローンについて</h2>
+    <ul>
+      <li>夫婦それぞれの借入額の割合は、5:5や6:4などで検討できる。借入額によって、それぞれの住宅ローン控除の計算上の金額が変わる。</li>
+      <li>住宅ローン控除で実際に差し引ける金額は、本人が納める所得税・住民税にも影響される。</li>
+    </ul>
+  </section>
+
+  <section class="reference-card notes-card" aria-labelledby="deduction-title">
+    <h2 id="deduction-title" class="section-title">住宅ローン控除について</h2>
+    <h3>① 借入額による上限</h3>
+    <ul>
+      <li>住宅ローン控除率は、原則として年末の住宅ローン残高の0.7%。</li>
+      <li>例えば、年末のローン残高が4,000万円で控除率が0.7%なら、4,000万円 × 0.7% = 28万円。</li>
+    </ul>
+
+    <h3>② 納めた税金による上限</h3>
+    <ul>
+      <li>計算上28万円の控除を受けられても、納めている税金が少なければ、28万円すべてを使えないことがある。</li>
+    </ul>
+
+    <h3>③ ZEH水準省エネ住宅の要件</h3>
+    <ul>
+      <li>ZEH水準省エネ住宅として扱われるには、断熱等性能等級が5以上、一次エネルギー消費量等級が6以上であることが要件。</li>
+    </ul>
+    <p class="note-caution">※実際の住宅ローン控除の適用区分・借入限度額・必要書類は、入居年や住宅の証明内容などによって異なるため、販売会社に確認する。</p>
+  </section>
   <p class="notice">入力内容はこの端末・ブラウザ内に保存されます。別の端末とは自動同期されません。面談後は「回答をテキスト保存」で出力してください</p>
 </main>
 <script src="app.js"></script>
