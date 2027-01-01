@@ -235,13 +235,13 @@ button {
   font-size: 14px;
 }
 
-.materials-list li::before {
+/* .materials-list li::before {
   content: "□";
   position: absolute;
   left: 2px;
   color: #304b69;
   font-size: 16px;
-}
+} */
 
 @media (max-width: 520px) {
   .overview-table { font-size: 12px; }
