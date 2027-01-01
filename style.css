@@ -1,3 +1,8 @@
+
+/* =========================
+   基本設定
+========================= */
+
 * {
   box-sizing: border-box;
 }
@@ -9,6 +14,10 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
 }
+
+/* =========================
+   ヘッダー
+========================= */
 
 .top {
   background: #17365d;
@@ -30,14 +39,22 @@ body {
 .top p {
   margin: 0;
   color: #d4deea;
-  font-size: 10px;
+  font-size: 12px;
 }
+
+/* =========================
+   メイン
+========================= */
 
 main {
   max-width: 900px;
   margin: 20px auto;
   padding: 0 14px;
 }
+
+/* =========================
+   サマリー
+========================= */
 
 .summary,
 .question,
@@ -74,6 +91,10 @@ main {
   font-size: 14px;
 }
 
+/* =========================
+   進捗・保存ボタン
+========================= */
+
 .toolbar {
   display: flex;
   align-items: center;
@@ -104,14 +125,28 @@ button {
   color: white;
   padding: 11px 14px;
   font-weight: 600;
-  font-size: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
+
+button:hover {
+  background: #254d79;
+}
+
+/* =========================
+   共通見出し
+========================= */
 
 .section-title {
   color: #17365d;
   font-size: 18px;
   margin: 24px 2px 10px;
 }
+
+/* =========================
+   質問チェックリスト
+========================= */
 
 .question h3 {
   font-size: 16px;
@@ -162,17 +197,9 @@ button {
   flex-wrap: wrap;
 }
 
-.notice {
-  font-size: 12px;
-  color: #647386;
-  padding: 8px 2px 24px;
-}
-
-@media (min-width: 650px) {
-  .question textarea {
-    min-height: 90px;
-  }
-}
+/* =========================
+   資料・参考情報カード
+========================= */
 
 .reference-card {
   background: #fff;
@@ -185,6 +212,10 @@ button {
 .reference-card .section-title {
   margin: 0 0 14px;
 }
+
+/* =========================
+   全体像テーブル
+========================= */
 
 .overview-table-wrap {
   width: 100%;
@@ -217,36 +248,110 @@ button {
   text-align: center;
 }
 
+/* =========================
+   事前にもらう・確認する資料
+========================= */
+
 .materials-title {
-  color: #304b69;
-  font-size: 15px;
-  margin: 18px 0 6px;
+  color: #17365d;
+  font-size: 17px;
+  margin: 26px 0 14px;
+  padding-left: 10px;
+  border-left: 4px solid #3676a8;
 }
 
-.materials-list {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
+/* カード一覧 */
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
 }
 
-.materials-list li {
+/* 個別カード */
+
+.material-card {
   position: relative;
-  padding: 5px 0 5px 25px;
-  font-size: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* .materials-list li::before {
-  content: "□";
-  position: absolute;
-  left: 2px;
-  color: #304b69;
-  font-size: 16px;
-} */
-
-@media (max-width: 520px) {
-  .overview-table { font-size: 12px; }
-  .overview-table th, .overview-table td { padding: 8px 6px; }
+.material-card:hover {
+  border-color: #b8c9dc;
+  box-shadow: 0 3px 10px rgba(23, 54, 93, 0.06);
 }
+
+/* 番号 */
+
+.material-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 25px;
+  margin-bottom: 9px;
+  border-radius: 6px;
+  background: #e5edf6;
+  color: #17365d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 資料名 */
+
+.material-card h4 {
+  margin: 0 0 10px;
+  color: #17365d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 資料の説明 */
+
+.material-description {
+  margin: 0 0 16px;
+  color: #526174;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 確認ポイント見出し */
+
+.material-card h5 {
+  margin: 0 0 9px;
+  padding-left: 9px;
+  border-left: 3px solid #3676a8;
+  color: #334b65;
+  font-size: 13px;
+}
+
+/* 確認ポイント一覧 */
+
+.material-card ul {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.material-card li {
+  margin-bottom: 7px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.material-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   参考情報
+========================= */
 
 .notes-card h3 {
   color: #304b69;
@@ -264,6 +369,8 @@ button {
   margin: 6px 0;
 }
 
+/* 注意書き */
+
 .note-caution {
   margin: 14px 0 0;
   padding: 10px 12px;
@@ -271,4 +378,92 @@ button {
   background: #f3f6f9;
   color: #59697b;
   font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================
+   フッター
+========================= */
+
+.notice {
+  font-size: 12px;
+  color: #647386;
+  padding: 8px 2px 24px;
+}
+
+/* =========================
+   PC表示
+========================= */
+
+@media (min-width: 650px) {
+  .question textarea {
+    min-height: 90px;
+  }
+}
+
+/* =========================
+   タブレット・スマホ表示
+========================= */
+
+@media (max-width: 700px) {
+  .materials-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .material-card {
+    padding: 16px;
+  }
+}
+
+/* =========================
+   小さいスマホ表示
+========================= */
+
+@media (max-width: 520px) {
+  main {
+    padding: 0 10px;
+  }
+
+  .top {
+    padding: 24px 16px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-table {
+    font-size: 12px;
+  }
+
+  .overview-table th,
+  .overview-table td {
+    padding: 8px 6px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .track {
+    width: 180px;
+  }
+
+  .toolbar button {
+    width: 100%;
+  }
+
+  .material-card {
+    padding: 14px;
+  }
+
+  .material-card h4 {
+    font-size: 14px;
+  }
+
+  .material-card li {
+    font-size: 12px;
+  }
 }
